@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravebloom — Grégoire Hennen · Technical Artist</title>
+<meta name="description" content="Grégoire Hennen’s Technical Art portfolio for Gravebloom. Niagara effects, HLSL shaders, Blueprints and animation integration in Unreal Engine 5.">
+<meta name="theme-color" content="#090c14">
+<link rel="alternate" hreflang="fr" href="index.html"><link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="page-home">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrapper bar">
+<a class="brand" href="index-en.html" aria-label="Grégoire Hennen · Home"><img width="44" height="44" src="assets/mark.svg" alt=""><span>Grégoire Hennen<small>Technical Artist</small></span></a>
+<nav id="navigation" aria-label="Main menu"><a href="index-en.html" aria-current="page">Home</a><a href="vfx-en.html">VFX</a><a href="shaders-en.html">Shaders</a><a href="blueprints-en.html">Blueprints</a><a href="animation-en.html">Animations</a><a href="vat-en.html">VAT</a><a href="ui-en.html">UI</a></nav>
+<div class="opts"><div class="languages"><a lang="fr" hreflang="fr" class="language" aria-label="Français" href="index.html">FR</a><a lang="en" hreflang="en" class="language" aria-label="English" href="index-en.html" aria-current="true">EN</a></div>
+<button class="navtoggle" aria-expanded="false" aria-label="Menu" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</div></header><main id="main">
+    <section class="hero" aria-labelledby="heading">
+    <div class="scene"><video id="grove" muted playsinline loop preload="none" poster="assets/grove.webp" data-file="assets/grove.mp4" aria-hidden="true"></video></div>
+    <div class="wrapper hero-content">
+      <div class="kicker"><i></i>Game Jam <b>·</b> HEAJ 2026</div>
+      <h1 id="heading">Gravebloom</h1>
+      <p>For this radial tower defence game, I created the visual effects and shaders, then connected the animations and interface to gameplay events.</p>
+      <div class="actions">
+      <button class="btn primary" data-video="gameplay" data-title="Gravebloom · Gameplay" aria-haspopup="dialog"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg>Watch gameplay</button>
+      <a class="btn secondary" href="https://loboodst.itch.io/gravebloom" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-game" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.5h9c2.6 0 4 2.2 4.6 5.4l1.2 6.1c.5 3.2-2.2 4.5-4.1 2.3l-2.8-3.1H8.6l-2.8 3.1c-1.9 2.2-4.6.9-4.1-2.3l1.2-6.1C3.5 7.7 4.9 5.5 7.5 5.5Z"/><path d="M5.7 11h4m-2-2v4m7-1h.1m2.8-2.2h.1" stroke-width="2.1"/></svg>View on itch.io</a>
+      </div>
+      <div class="tools"><span><svg aria-hidden="true" class="i i-ue" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5"/><path fill="currentColor" stroke="none" d="M4.6 11.6Q5.8 7 11 5.2q-1.8 2-1.8 4.7V15l1.75.9 1.95-1V8.7l-1.2-.3 3.1-2.3 1.6 1.6c1-.7 1.7-.85 2.9-1q-2.8 1.6-2.8 4.5V15l1.35.5-3.3 2.7-1.6-1.6-3.55 1.8-3.85-3c.75.1 1 .1 1.35-.5V10q-.65-.45-2.3 1.6"/></svg>Unreal Engine 5</span><span><svg aria-hidden="true" class="i i-vfx" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.4 7.6L20 13l-7.6 2.4L10 23l-2.4-7.6L0 13l7.6-2.4ZM19 1v6m-3-3h6m-2 14v4m-2-2h4"/></svg>Niagara</span><span><svg aria-hidden="true" class="i i-vat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1 9 5v12l-9 5-9-5V6L12 1Zm0 22V12L3 6m9 6 9-6M3 18l9-17 9 17Z"/></svg>IlluGen</span><span><svg aria-hidden="true" class="i i-code" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>HLSL</span></div>
+      <button class="motion" hidden aria-label="Play background video"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" class="i i-pause" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
+    </div></section>
+    <section class="wrapper overview" aria-labelledby="works"><h2 id="works" class="section-title">My work</h2><div class="cards"><a href="vfx-en.html" class="card page-vfx">
+        <div class="art"><img src="posters/explosion.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-vfx" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.4 7.6L20 13l-7.6 2.4L10 23l-2.4-7.6L0 13l7.6-2.4ZM19 1v6m-3-3h6m-2 14v4m-2-2h4"/></svg>VFX &amp; Niagara</h3><p>Hits, explosions, spawns and plant upgrades.</p></div></a><a href="shaders-en.html" class="card page-shaders">
+        <div class="art"><img src="images/outline.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-shaders" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5.4-10 5.4L2 7.4ZM2 12l10 5.4L22 12M2 16.7l10 5.4 10-5.4"/></svg>Shaders</h3><p>Outlines, shifting fog and spreading moss.</p></div></a><a href="blueprints-en.html" class="card page-blueprints">
+        <div class="art"><img src="images/fog-radius.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-blueprints" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="6" rx="1.2"/><rect x="15" y="15" width="7" height="6" rx="1.2"/><path d="M9 6h6a3 3 0 1 1 0 6H9a3 3 0 1 0 0 6h6"/></svg>Blueprints</h3><p>Plant placement, visible damage and tree defence.</p></div></a><a href="animation-en.html" class="card page-animation">
+        <div class="art"><img src="posters/potato.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-animation" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Animations</h3><p>Shots, attacks and reactions timed to gameplay.</p></div></a><a href="vat-en.html" class="card page-vat">
+        <div class="art"><img src="posters/roots.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-vat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1 9 5v12l-9 5-9-5V6L12 1Zm0 22V12L3 6m9 6 9-6M3 18l9-17 9 17Z"/></svg>VAT roots</h3><p>A ring of roots that marks available tiles.</p></div></a><a href="ui-en.html" class="card page-ui">
+        <div class="art"><img src="posters/menu.webp" alt="" decoding="async"></div>
+        <div class="cardbody"><h3><svg aria-hidden="true" class="i i-ui" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.8" width="20" height="16.5" rx="2.5"/><path d="M2 9h20M9 9v11"/></svg>Interface &amp; menus</h3><p>Audio controls and the end-of-game breakdown.</p></div></a></div></section>
+    <section class="wrapper focus" aria-labelledby="story">
+    <div><div class="kicker"><i></i>The project</div>
+    <h2 id="story">Defending the Last Tree</h2><p>In this tower defence game, players protect the Last Tree from zombies advancing down ten lanes. I worked on keeping combat readable, from the moment the player picks up a plant to the final hit on the tree.</p>
+    <p>Our team of eight built Gravebloom in two weeks at HEAJ, reimagining Plants vs. Zombies on a circular grid.</p></div>
+    <button type="button" class="footage landscape" aria-haspopup="dialog" data-video="gameplay" data-title="Gravebloom gameplay"><img src="posters/gameplay.webp" loading="lazy" decoding="async" alt=""><span class="play"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><span class="filmname">Gravebloom gameplay</span></button></section>
+    <div class="wrapper"><details class="team"><summary>Team credits · Mad House<span class="switch"></span></summary><dl><div><dt>Grégoire Hennen</dt><dd>Technical Art</dd></div><div><dt>Alef Hosch</dt><dd>Programming</dd></div><div><dt>Noah Lefebvre</dt><dd>Game design, direction and QA</dd></div><div><dt>Noémie Hans</dt><dd>Game design, sound and tutorial</dd></div><div><dt>Sarah Decloedt</dt><dd>Concept art and 2D</dd></div><div><dt>Yorick Juncker</dt><dd>Animation, rigging and 3D plants</dd></div><div><dt>Iasonas Werbrouck</dt><dd>3D plants and enemies</dd></div><div><dt>Colin Lelievre</dt><dd>Environment and textures</dd></div><div><dt>Music</dt><dd>Zombie · Villatic_Music<br>草花 flowering plant · nojisuma</dd></div></dl></details></div>
+    </main><footer><div class="wrapper footer-inner">
+    <span>© 2026 Grégoire Hennen</span>
+    <div><a href="https://hennengregoire.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio TFC</a>
+    <a href="https://www.linkedin.com/in/gregoire-hennen-7202712a2/" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-in" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.25A1.75 1.75 0 1 1 6.5 4.75a1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-4.6c0-1.1-.1-2.4-1.5-2.4-1.6 0-1.9 1.3-1.9 2.4V19H9.7V9.5h2.8v1.3h.1a3 3 0 0 1 2.8-1.5c3 0 3.6 1.9 3.6 4.4Z"/></svg>LinkedIn</a>
+    <a href="mailto:gregoire.hennen27@gmail.com"><svg aria-hidden="true" class="i i-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></div>
+    </div></footer>
+    <dialog id="viewer" aria-labelledby="modal-title">
+    <div class="modal">
+    <div class="modal-top">
+    <span id="modal-title" aria-live="polite"></span>
+    <button class="close" aria-label="Close" autofocus><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="stage">
+    <video id="screen" controls playsinline preload="none" hidden></video>
+    <div id="canvas" hidden><img alt="" draggable="false" id="photo"></div>
+    </div>
+    <div class="modal-nav">
+    <div class="step"><button class="previous" aria-label="Previous image"><svg aria-hidden="true" class="i i-left" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span id="number"></span><button class="next" aria-label="Next image"><svg aria-hidden="true" class="i i-right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="magnify"><button class="down" aria-label="Zoom out"><svg aria-hidden="true" class="i i-minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button class="fit" aria-label="Reset zoom">100%</button><button class="up" aria-label="Zoom in"><svg aria-hidden="true" class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div>
+    </div>
+    <p id="photo-caption" aria-live="polite"></p>
+    </div>
+    </dialog>
+    </body></html>

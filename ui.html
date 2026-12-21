@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface et menus · Gravebloom — Grégoire Hennen · Technical Artist</title>
+<meta name="description" content="J’ai relié les widgets UMG aux données de la partie. Les réglages audio retrouvent leurs valeurs à la réouverture et l’écran de défaite reprend les statistiques de la manche.">
+<meta name="theme-color" content="#090c14">
+<link rel="alternate" hreflang="fr" href="ui.html"><link rel="alternate" hreflang="en" href="ui-en.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="page-ui">
+<a href="#main" class="skip">Aller au contenu</a>
+<header><div class="wrapper bar">
+<a class="brand" href="index.html" aria-label="Grégoire Hennen · Accueil"><img width="44" height="44" src="assets/mark.svg" alt=""><span>Grégoire Hennen<small>Technical Artist</small></span></a>
+<nav id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="vfx.html">VFX</a><a href="shaders.html">Shaders</a><a href="blueprints.html">Blueprints</a><a href="animation.html">Animations</a><a href="vat.html">VAT</a><a href="ui.html" aria-current="page">UI</a></nav>
+<div class="opts"><div class="languages"><a lang="fr" hreflang="fr" class="language" aria-label="Français" href="ui.html" aria-current="true">FR</a><a lang="en" hreflang="en" class="language" aria-label="English" href="ui-en.html">EN</a></div>
+<button class="navtoggle" aria-expanded="false" aria-label="Menu" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</div></header><main class="wrapper work" id="main">
+    <div class="cat-intro">
+    <div class="kicker"><svg aria-hidden="true" class="i i-ui" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.8" width="20" height="16.5" rx="2.5"/><path d="M2 9h20M9 9v11"/></svg>Unreal Engine · UMG</div>
+    <h1>Interface et menus</h1>
+    <p>J’ai relié les widgets UMG aux données de la partie. Les réglages audio retrouvent leurs valeurs à la réouverture et l’écran de défaite reprend les statistiques de la manche.</p>
+    </div>
+    <div class="layout">
+    <aside><div class="toc"><h2>Dans cette rubrique</h2><button class="toc-toggle" hidden aria-controls="topic-list" aria-expanded="false"><svg aria-hidden="true" class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Sommaire</button><ul id="topic-list"><li><a href="#audio">Menus et réglages audio</a></li><li><a href="#score">Bilan de fin de partie</a></li></ul>
+    <button class="toggle-all" hidden><svg aria-hidden="true" class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="i i-minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg><span>Tout déplier</span></button>
+    </div></aside>
+    <div class="articles"><details class="topic" id="audio" open>
+        <summary><span class="preview"><img loading="lazy" src="posters/menu.webp" alt=""><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><h2>Menus et réglages audio</h2><span class="switch"></span></summary>
+        <div class="body">
+        <div class="lead wide"><div class="films"><button type="button" class="footage landscape" aria-haspopup="dialog" data-video="menu" data-title="Navigation dans les menus"><img src="posters/menu.webp" loading="lazy" decoding="async" alt=""><span class="play"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><span class="filmname">Navigation dans les menus</span></button></div><div class="explain"><p>À l’ouverture des réglages, je récupère les volumes général et musical dans la <code>Game Instance</code> pour synchroniser curseurs, barres de remplissage et cases de coupure du son.</p><p>Couper le son mémorise le volume précédent et met le curseur à zéro. Décocher la case rétablit ce volume. Déplacer le curseur réactive le son sans que les deux commandes se rappellent en boucle.</p></div></div>
+        <div class="figures lines"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Agrandir · Les réglages du volume général et de la musique sont relus dans la Game Instance."><img src="images/audio.webp" width="1241" height="988" alt="Les réglages du volume général et de la musique sont relus dans la Game Instance." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>Les réglages du volume général et de la musique sont relus dans la Game Instance.</figcaption></figure></div>
+        
+        
+        </div></details><details class="topic" id="score">
+        <summary><span class="preview"><img loading="lazy" src="images/results.webp" alt=""></span><h2>Bilan de fin de partie</h2><span class="switch"></span></summary>
+        <div class="body">
+        <div class="explain"><p>Lorsque le widget de défaite se construit, je récupère la vague atteinte dans le <code>Game Mode</code>. J’additionne les compteurs des zombies Basic, Bucket, Boomer et Boss. <code>Format Text</code> affiche le total et le détail pour chaque type d’ennemi.</p></div>
+        <div class="figures lines"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Agrandir · À la construction du widget, Format Text prépare la vague, les quatre compteurs et leur somme."><img src="images/results.webp" width="2048" height="774" alt="À la construction du widget, Format Text prépare la vague, les quatre compteurs et leur somme." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>À la construction du widget, Format Text prépare la vague, les quatre compteurs et leur somme.</figcaption></figure></div>
+        
+        <a class="related" href="animation.html#zombies"><svg aria-hidden="true" class="i i-link" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.3.2l3-3a4.9 4.9 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.3-.2l-3 3a4.9 4.9 0 0 0 7 7l2-2"/></svg><span>À voir aussi · Animations</span>Zombies Basic et Bucket</a>
+        </div></details></div>
+    </div>
+    <div class="more"><h2 class="section-title">Autres réalisations</h2><div><a href="vfx.html" class="page-vfx"><svg aria-hidden="true" class="i i-vfx" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.4 7.6L20 13l-7.6 2.4L10 23l-2.4-7.6L0 13l7.6-2.4ZM19 1v6m-3-3h6m-2 14v4m-2-2h4"/></svg>VFX &amp; Niagara</a><a href="shaders.html" class="page-shaders"><svg aria-hidden="true" class="i i-shaders" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5.4-10 5.4L2 7.4ZM2 12l10 5.4L22 12M2 16.7l10 5.4 10-5.4"/></svg>Shaders</a><a href="blueprints.html" class="page-blueprints"><svg aria-hidden="true" class="i i-blueprints" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="6" rx="1.2"/><rect x="15" y="15" width="7" height="6" rx="1.2"/><path d="M9 6h6a3 3 0 1 1 0 6H9a3 3 0 1 0 0 6h6"/></svg>Blueprints</a><a href="animation.html" class="page-animation"><svg aria-hidden="true" class="i i-animation" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Animations</a><a href="vat.html" class="page-vat"><svg aria-hidden="true" class="i i-vat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1 9 5v12l-9 5-9-5V6L12 1Zm0 22V12L3 6m9 6 9-6M3 18l9-17 9 17Z"/></svg>Racines en VAT</a></div></div>
+    </main><footer><div class="wrapper footer-inner">
+    <span>© 2026 Grégoire Hennen</span>
+    <div><a href="https://hennengregoire.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio TFC</a>
+    <a href="https://www.linkedin.com/in/gregoire-hennen-7202712a2/" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-in" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.25A1.75 1.75 0 1 1 6.5 4.75a1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-4.6c0-1.1-.1-2.4-1.5-2.4-1.6 0-1.9 1.3-1.9 2.4V19H9.7V9.5h2.8v1.3h.1a3 3 0 0 1 2.8-1.5c3 0 3.6 1.9 3.6 4.4Z"/></svg>LinkedIn</a>
+    <a href="mailto:gregoire.hennen27@gmail.com"><svg aria-hidden="true" class="i i-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></div>
+    </div></footer>
+    <dialog id="viewer" aria-labelledby="modal-title">
+    <div class="modal">
+    <div class="modal-top">
+    <span id="modal-title" aria-live="polite"></span>
+    <button class="close" aria-label="Fermer" autofocus><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="stage">
+    <video id="screen" controls playsinline preload="none" hidden></video>
+    <div id="canvas" hidden><img alt="" draggable="false" id="photo"></div>
+    </div>
+    <div class="modal-nav">
+    <div class="step"><button class="previous" aria-label="Image précédente"><svg aria-hidden="true" class="i i-left" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span id="number"></span><button class="next" aria-label="Image suivante"><svg aria-hidden="true" class="i i-right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="magnify"><button class="down" aria-label="Réduire"><svg aria-hidden="true" class="i i-minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button class="fit" aria-label="Réinitialiser le zoom">100%</button><button class="up" aria-label="Agrandir"><svg aria-hidden="true" class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div>
+    </div>
+    <p id="photo-caption" aria-live="polite"></p>
+    </div>
+    </dialog>
+    </body></html>

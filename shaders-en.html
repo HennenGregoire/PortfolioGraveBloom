@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaders &amp; materials · Gravebloom — Grégoire Hennen · Technical Artist</title>
+<meta name="description" content="I used materials to show how the board changes. Outlines separate units, fog marks the playable boundary and moss spreads as the player plants.">
+<meta name="theme-color" content="#090c14">
+<link rel="alternate" hreflang="fr" href="shaders.html"><link rel="alternate" hreflang="en" href="shaders-en.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="page-shaders">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrapper bar">
+<a class="brand" href="index-en.html" aria-label="Grégoire Hennen · Home"><img width="44" height="44" src="assets/mark.svg" alt=""><span>Grégoire Hennen<small>Technical Artist</small></span></a>
+<nav id="navigation" aria-label="Main menu"><a href="index-en.html">Home</a><a href="vfx-en.html">VFX</a><a href="shaders-en.html" aria-current="page">Shaders</a><a href="blueprints-en.html">Blueprints</a><a href="animation-en.html">Animations</a><a href="vat-en.html">VAT</a><a href="ui-en.html">UI</a></nav>
+<div class="opts"><div class="languages"><a lang="fr" hreflang="fr" class="language" aria-label="Français" href="shaders.html">FR</a><a lang="en" hreflang="en" class="language" aria-label="English" href="shaders-en.html" aria-current="true">EN</a></div>
+<button class="navtoggle" aria-expanded="false" aria-label="Menu" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</div></header><main class="wrapper work" id="main">
+    <div class="cat-intro">
+    <div class="kicker"><svg aria-hidden="true" class="i i-shaders" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5.4-10 5.4L2 7.4ZM2 12l10 5.4L22 12M2 16.7l10 5.4 10-5.4"/></svg>Material Editor · HLSL</div>
+    <h1>Shaders &amp; materials</h1>
+    <p>I used materials to show how the board changes. Outlines separate units, fog marks the playable boundary and moss spreads as the player plants.</p>
+    </div>
+    <div class="layout">
+    <aside><div class="toc"><h2>On this page</h2><button class="toc-toggle" hidden aria-controls="topic-list" aria-expanded="false"><svg aria-hidden="true" class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Contents</button><ul id="topic-list"><li><a href="#outline">Outlines by unit type</a></li><li><a href="#fog">Fog and forest clearing</a></li><li><a href="#tiles">Moss and ground corruption</a></li><li><a href="#cel">Cel shading</a></li></ul>
+    <button class="toggle-all" hidden><svg aria-hidden="true" class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="i i-minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg><span>Expand all</span></button>
+    </div></aside>
+    <div class="articles"><details class="topic" id="outline" open>
+        <summary><span class="preview"><img loading="lazy" src="images/outline.webp" alt=""></span><h2>Outlines by unit type</h2><span class="switch"></span></summary>
+        <div class="body">
+        <figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · Outline test on the four plants, a zombie and a tombstone."><img src="images/outline.webp" width="1536" height="822" alt="Outline test on the four plants, a zombie and a tombstone." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>Outline test on the four plants, a zombie and a tombstone.</figcaption></figure><div class="explain"><p>On a crowded grid, a thin outline helps separate a plant from an enemy. I used a <code>Custom Stencil</code> ID for each group to select its colour and line thickness in the post-process material.</p><p>My HLSL node compares nine <code>Custom Depth</code> samples around each pixel. Line thickness decreases with distance. Below one pixel, I keep a one-pixel sampling step and lower opacity so the outline fades smoothly.</p></div>
+        <div class="figures tiles"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The post-process material selects settings using Custom Stencil."><img src="images/outline-material.webp" width="681" height="663" alt="The post-process material selects settings using Custom Stencil." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The post-process material selects settings using Custom Stencil.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · Each group has its own colour and thickness settings."><img src="images/outline-instance.webp" width="985" height="550" alt="Each group has its own colour and thickness settings." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>Each group has its own colour and thickness settings.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The Custom node computes edges from object depth."><img src="images/outline-hlsl.webp" width="1067" height="862" alt="The Custom node computes edges from object depth." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The Custom node computes edges from object depth.</figcaption></figure></div>
+        <details class="source"><summary><svg aria-hidden="true" class="i i-code" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg> Outline HLSL code <span class="switch"></span></summary>
+    <div class="code-top">DetectEdges · Custom HLSL<button id="copy"><svg aria-hidden="true" class="i i-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code><b>struct</b> DetectEdges
+{
+    <b>float</b> GetRawDepth(<b>float2</b> uv)
+    {
+        <b>float2</b> uvBis = ViewportUVToSceneTextureUV(uv, 13);
+        <b>return</b> SceneTextureLookup(uvBis, 13, false).r;
+    }
+
+    <b>float</b> GetDepth(<b>float2</b> uv, <b>float</b> depthPrecision)
+    {
+        <b>return</b> saturate(GetRawDepth(uv) / depthPrecision);
+    }
+
+    <b>float</b> IsEdge(<b>float2</b> uv, <b>float</b> EdgeThickness, <b>float2</b> screenSize,
+                 <b>float</b> depthPrecision, <b>float</b> referenceDistance)
+    {
+        <b>float</b> distance = max(GetRawDepth(uv), 1.0);
+        <b>float</b> distanceFactor = saturate(referenceDistance / distance);
+        <b>float</b> dynamicThickness = EdgeThickness * distanceFactor;
+        <b>float</b> sampleThickness = max(dynamicThickness, 1.0);
+        <b>float</b> opacity = saturate(dynamicThickness);
+        <b>float2</b> pixelSize = sampleThickness / screenSize;
+
+        <b>float2</b> sobelMatrix[9] = {
+            <b>float2</b>(-1, -0.5f),
+            <b>float2</b>(0, -1),
+            <b>float2</b>(1, -0.5f),
+            <b>float2</b>(-1, 0),
+            <b>float2</b>(0, 0),
+            <b>float2</b>(1, 0),
+            <b>float2</b>(-1, 0.5f),
+            <b>float2</b>(0, 1),
+            <b>float2</b>(1, 0.5f)
+        };
+
+        <b>float2</b> gradients = <b>float2</b>(0.0, 0.0);
+        <b>for</b> (<b>int</b> i = 0; i &lt; 9; i++)
+        {
+            <b>int</b> row = i / 3;
+            <b>int</b> col = i % 3;
+            <b>float</b> offsetX = (col - 1) * pixelSize.x;
+            <b>float</b> offsetY = (row - 1) * pixelSize.y;
+            <b>float2</b> offsetUV = uv + <b>float2</b>(offsetX, offsetY);
+            <b>float</b> depth = GetDepth(offsetUV, depthPrecision);
+            gradients += sobelMatrix[i] * depth;
+        }
+
+        gradients *= EdgeThickness;
+        <b>return</b> saturate(length(gradients)) * opacity;
+    }
+};
+
+DetectEdges detect_edges;
+
+<b>return</b> detect_edges.IsEdge(
+    uv, Thickness, ScreenSize, Precision, ReferenceDistance
+);</code></pre></details>
+        
+        </div></details><details class="topic" id="fog">
+        <summary><span class="preview"><img loading="lazy" src="posters/fog.webp" alt=""><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><h2>Fog and forest clearing</h2><span class="switch"></span></summary>
+        <div class="body">
+        <div class="lead wide"><div class="films"><button type="button" class="footage landscape" aria-haspopup="dialog" data-video="fog" data-title="Fog and forest clearing"><img src="posters/fog.webp" loading="lazy" decoding="async" alt=""><span class="play"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><span class="filmname">Fog and forest clearing</span></button></div><div class="explain"><p>Fog forms a ring around the board. In the material I calculate horizontal distance from the centre. Two fades define the ring and a third softens it with height. Three noise layers warped by turbulence modulate its density.</p><p>Each <code>On Ring Added</code> event starts a Timeline from the current radius to the new grid radius plus an offset. <code>OuterRadius</code> stays equal to <code>InnerRadius + FogWidth</code>. The Blueprint also removes foliage instances within an extra 300 units to clear the newly exposed space.</p></div></div>
+        <div class="figures tiles"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The clearing extends from the tree to the inner edge of the fog."><img src="images/fog-ring.webp" width="1857" height="1295" alt="The clearing extends from the tree to the inner edge of the fog." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The clearing extends from the tree to the inner edge of the fog.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · FogRingMask confines the volume. Three noise layers modulate density before it reaches Extinction."><img src="images/fog-material.webp" width="1506" height="830" alt="FogRingMask confines the volume. Three noise layers modulate density before it reaches Extinction." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>FogRingMask confines the volume. Three noise layers modulate density before it reaches Extinction.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The instance exposes height, edge falloff and turbulence."><img src="images/fog-instance.webp" width="983" height="787" alt="The instance exposes height, edge falloff and turbulence." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The instance exposes height, edge falloff and turbulence.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · UpdateFog writes InnerRadius and OuterRadius to the same dynamic instance."><img src="images/fog-radius.webp" width="1237" height="662" alt="UpdateFog writes InnerRadius and OuterRadius to the same dynamic instance." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>UpdateFog writes InnerRadius and OuterRadius to the same dynamic instance.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · On Ring Added starts the radius interpolation and removes trees in the new clearing."><img src="images/fog-foliage.webp" width="1782" height="793" alt="On Ring Added starts the radius interpolation and removes trees in the new clearing." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>On Ring Added starts the radius interpolation and removes trees in the new clearing.</figcaption></figure></div>
+        
+        
+        </div></details><details class="topic" id="tiles">
+        <summary><span class="preview"><img loading="lazy" src="posters/ground.webp" alt=""><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><h2>Moss and ground corruption</h2><span class="switch"></span></summary>
+        <div class="body">
+        <div class="lead wide"><div class="films"><button type="button" class="footage landscape" aria-haspopup="dialog" data-video="ground" data-title="Moss and ground corruption"><img src="posters/ground.webp" loading="lazy" decoding="async" alt=""><span class="play"><svg aria-hidden="true" class="i i-play" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.55-.84l12 7.3a1 1 0 0 1 0 1.68l-12 7.3A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span><span class="filmname">Moss and ground corruption</span></button></div><div class="explain"><p>I separated a tile’s location from the player’s progress. Each tile gets a dynamic instance when created. <code>OnTileSetup</code> maps its ring number, from 0 to 14, to a mask from 0 to 1. That first gradient runs from the centre to the forest.</p><p><code>GetFullPlantRings</code> then counts fully planted rings. That total drives <code>value transition</code> and spreads the green moss. I also blend normals and roughness so the surface reacts to light as it changes.</p><p>To stop the texture sliding across the tiles, <code>LockedUV</code> rotates the local XY coordinates by the initial yaw, adds the original position and divides the result by the texture scale.</p></div></div>
+        <div class="figures tiles"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The material blends stone, dirt, moss and corruption, including their normals and roughness."><img src="images/tile-material.webp" width="1962" height="1170" alt="The material blends stone, dirt, moss and corruption, including their normals and roughness." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The material blends stone, dirt, moss and corruption, including their normals and roughness.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · Parameter groups control corruption, dirt and moss separately."><img src="images/tile-instance.webp" width="1362" height="1291" alt="Parameter groups control corruption, dirt and moss separately." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>Parameter groups control corruption, dirt and moss separately.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · OnTileSetup stores the tile position, initial yaw and individual mask."><img src="images/tile-mask.webp" width="1343" height="402" alt="OnTileSetup stores the tile position, initial yaw and individual mask." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>OnTileSetup stores the tile position, initial yaw and individual mask.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · GetFullPlantRings loops over the rings and counts those that pass Is Ring Cleared."><img src="images/cleared-rings.webp" width="1340" height="656" alt="GetFullPlantRings loops over the rings and counts those that pass Is Ring Cleared." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>GetFullPlantRings loops over the rings and counts those that pass Is Ring Cleared.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The number of completed rings drives the value transition parameter."><img src="images/tile-progression.webp" width="1347" height="611" alt="The number of completed rings drives the value transition parameter." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The number of completed rings drives the value transition parameter.</figcaption></figure><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · LockedUV reconstructs coordinates using the local position and the original transform."><img src="images/tile-uv.webp" width="1577" height="832" alt="LockedUV reconstructs coordinates using the local position and the original transform." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>LockedUV reconstructs coordinates using the local position and the original transform.</figcaption></figure></div>
+        
+        
+        </div></details><details class="topic" id="cel">
+        <summary><span class="preview"><img loading="lazy" src="images/cel-shading.webp" alt=""></span><h2>Cel shading</h2><small>Prototype</small><span class="switch"></span></summary>
+        <div class="body">
+        <div class="explain"><p>I tested three-band lighting by comparing scene luminance to diffuse luminance and applying thresholds of 0.4 and 0.8. The three resulting levels produce sharper shadows. This experiment was left out of the final game.</p></div>
+        <div class="figures lines"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge · The cel shading prototype groups lighting values into three bands."><img src="images/cel-shading.webp" width="1021" height="778" alt="The cel shading prototype groups lighting values into three bands." decoding="async" loading="lazy"><span class="zoomicon"><svg aria-hidden="true" class="i i-expand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>The cel shading prototype groups lighting values into three bands.</figcaption></figure></div>
+        
+        
+        </div></details></div>
+    </div>
+    <div class="more"><h2 class="section-title">More work</h2><div><a href="vfx-en.html" class="page-vfx"><svg aria-hidden="true" class="i i-vfx" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3 2.4 7.6L20 13l-7.6 2.4L10 23l-2.4-7.6L0 13l7.6-2.4ZM19 1v6m-3-3h6m-2 14v4m-2-2h4"/></svg>VFX &amp; Niagara</a><a href="blueprints-en.html" class="page-blueprints"><svg aria-hidden="true" class="i i-blueprints" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="6" rx="1.2"/><rect x="15" y="15" width="7" height="6" rx="1.2"/><path d="M9 6h6a3 3 0 1 1 0 6H9a3 3 0 1 0 0 6h6"/></svg>Blueprints</a><a href="animation-en.html" class="page-animation"><svg aria-hidden="true" class="i i-animation" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Animations</a><a href="vat-en.html" class="page-vat"><svg aria-hidden="true" class="i i-vat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1 9 5v12l-9 5-9-5V6L12 1Zm0 22V12L3 6m9 6 9-6M3 18l9-17 9 17Z"/></svg>VAT roots</a><a href="ui-en.html" class="page-ui"><svg aria-hidden="true" class="i i-ui" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.8" width="20" height="16.5" rx="2.5"/><path d="M2 9h20M9 9v11"/></svg>Interface &amp; menus</a></div></div>
+    </main><footer><div class="wrapper footer-inner">
+    <span>© 2026 Grégoire Hennen</span>
+    <div><a href="https://hennengregoire.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio TFC</a>
+    <a href="https://www.linkedin.com/in/gregoire-hennen-7202712a2/" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-in" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.25A1.75 1.75 0 1 1 6.5 4.75a1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-4.6c0-1.1-.1-2.4-1.5-2.4-1.6 0-1.9 1.3-1.9 2.4V19H9.7V9.5h2.8v1.3h.1a3 3 0 0 1 2.8-1.5c3 0 3.6 1.9 3.6 4.4Z"/></svg>LinkedIn</a>
+    <a href="mailto:gregoire.hennen27@gmail.com"><svg aria-hidden="true" class="i i-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></div>
+    </div></footer>
+    <dialog id="viewer" aria-labelledby="modal-title">
+    <div class="modal">
+    <div class="modal-top">
+    <span id="modal-title" aria-live="polite"></span>
+    <button class="close" aria-label="Close" autofocus><svg aria-hidden="true" class="i i-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="stage">
+    <video id="screen" controls playsinline preload="none" hidden></video>
+    <div id="canvas" hidden><img alt="" draggable="false" id="photo"></div>
+    </div>
+    <div class="modal-nav">
+    <div class="step"><button class="previous" aria-label="Previous image"><svg aria-hidden="true" class="i i-left" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span id="number"></span><button class="next" aria-label="Next image"><svg aria-hidden="true" class="i i-right" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="magnify"><button class="down" aria-label="Zoom out"><svg aria-hidden="true" class="i i-minus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button class="fit" aria-label="Reset zoom">100%</button><button class="up" aria-label="Zoom in"><svg aria-hidden="true" class="i i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div>
+    </div>
+    <p id="photo-caption" aria-live="polite"></p>
+    </div>
+    </dialog>
+    </body></html>
